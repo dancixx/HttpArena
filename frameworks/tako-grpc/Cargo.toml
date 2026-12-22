@@ -4,9 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-mimalloc = { version = "0.1", default-features = false, features = ["v2"] }
 prost = "0.14"
-tako-rs = { version = "2.8.0", features = ["grpc", "http2", "per-thread", "tls"] }
+tako-rs = { version = "2.8.0", features = ["grpc", "http2", "jemalloc", "per-thread", "tls"] }
 
 [profile.release]
 codegen-units = 1

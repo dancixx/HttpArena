@@ -45,4 +45,4 @@ fn main() -> std::io::Result<()> {
 }
 
 #[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+static GLOBAL: tako::Jemalloc = tako::Jemalloc;
