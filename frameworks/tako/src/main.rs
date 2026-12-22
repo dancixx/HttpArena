@@ -148,7 +148,9 @@ fn reorder(value: &mut serde_json::Value, k: u64) {
                 items.rotate_right((k % len) as usize);
             }
         }
-        serde_json::Value::Object(members) => members.values_mut().for_each(|item| reorder(item, k)),
+        serde_json::Value::Object(members) => {
+            members.values_mut().for_each(|item| reorder(item, k))
+        }
         _ => {}
     }
 }
@@ -232,10 +234,21 @@ fn main() -> std::io::Result<()> {
         let cert = TlsCert::pem_paths(CERT, KEY);
         let h1 = tako::build_rustls_server_config(&cert, vec![b"http/1.1".to_vec()])
             .map_err(std::io::Error::other)?;
-        let h2 = tako::build_rustls_server_config(&cert, vec![b"h2".to_vec(), b"http/1.1".to_vec()])
-            .map_err(std::io::Error::other)?;
-        handles.push(tako::spawn_per_thread_tls_supervised("0.0.0.0:8081", router(app), h1, PerThreadConfig::default())?);
-        handles.push(tako::spawn_per_thread_tls_supervised("0.0.0.0:8443", router(app), h2, PerThreadConfig::default())?);
+        let h2 =
+            tako::build_rustls_server_config(&cert, vec![b"h2".to_vec(), b"http/1.1".to_vec()])
+                .map_err(std::io::Error::other)?;
+        handles.push(tako::spawn_per_thread_tls_supervised(
+            "0.0.0.0:8081",
+            router(app),
+            h1,
+            PerThreadConfig::default(),
+        )?);
+        handles.push(tako::spawn_per_thread_tls_supervised(
+            "0.0.0.0:8443",
+            router(app),
+            h2,
+            PerThreadConfig::default(),
+        )?);
         std::thread::spawn(move || {
             if let Err(error) = serve_h3(app) {
                 eprintln!("h3 listener failed: {error}");

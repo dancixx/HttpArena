@@ -1,7 +1,7 @@
 use prost::Message;
+use tako::TlsCert;
 use tako::grpc::{GrpcRequest, GrpcResponse};
 use tako::router::Router;
-use tako::TlsCert;
 
 const CERT: &str = "/certs/server.crt";
 const KEY: &str = "/certs/server.key";
@@ -35,11 +35,18 @@ fn router() -> Router {
 fn main() -> std::io::Result<()> {
     let mut handles = Vec::new();
     if std::path::Path::new(CERT).exists() && std::path::Path::new(KEY).exists() {
-        let tls = tako::build_rustls_server_config(&TlsCert::pem_paths(CERT, KEY), vec![b"h2".to_vec()])
-            .map_err(std::io::Error::other)?;
-        handles.push(tako::spawn_per_thread_tls_supervised("0.0.0.0:8443", router(), tls, tako::PerThreadConfig::default())?);
+        let tls =
+            tako::build_rustls_server_config(&TlsCert::pem_paths(CERT, KEY), vec![b"h2".to_vec()])
+                .map_err(std::io::Error::other)?;
+        handles.push(tako::spawn_per_thread_tls_supervised(
+            "0.0.0.0:8443",
+            router(),
+            tls,
+            tako::PerThreadConfig::default(),
+        )?);
     }
-    let result = tako::serve_per_thread_h2c("0.0.0.0:8080", router(), tako::PerThreadConfig::default());
+    let result =
+        tako::serve_per_thread_h2c("0.0.0.0:8080", router(), tako::PerThreadConfig::default());
     drop(handles);
     result
 }
