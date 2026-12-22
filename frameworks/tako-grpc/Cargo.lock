@@ -346,7 +346,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1348,9 +1348,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06ddc84690cf942aaf0db51d8a3bae385c663bef3a44b95f92160287281a04a9"
+checksum = "5aad0fd8c60ed70a28cab536c24e02780c6b3df305cdc0051218894ab14e5a5b"
 dependencies = [
  "linkme",
  "tako-rs-core",
@@ -1365,9 +1365,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-core"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ccf55358479c318f663ceb319987e62646de6fa822a5efddf4c7fa7bcde3469"
+checksum = "9d2827fb600dea9a74a885d60cbe27fe033bc9aa915c4100b6948a1da6582bf2"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1400,9 +1400,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-extractors"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec80ff7ad5fe4552d326a81b12c8a63b1ddb3e5b351a51001b826a9fb2965897"
+checksum = "c63071dbfb4c7c0a9eed318689455651f8305b9f5133e3c61616e4c7eae05864"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -1426,9 +1426,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-macros"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19c115d6c52581814c87eda991e3859af0bb5f790fd6f2542925a1d3d3f762ab"
+checksum = "cba73e16d5347ae0efa47650cbd5b8f43bd64a5b48992a7b67afa0761c678a41"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1437,9 +1437,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-plugins"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15c27bd29d9b9d3317d93021113b4173276b041ba0c80e09c62d124c5d50e647"
+checksum = "f5bf5f1296442e750b82476d4dbc44a62e77e3220b707d0a5eafbea14b7accb6"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1467,9 +1467,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-server"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41ceec3c21534dc76777ba33ee358f62b6468ea8bcc79414df918818b30f12fc"
+checksum = "7b048fa777ced24fadd2087206adca630747212658998897008b5e6e352d9f70"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1490,9 +1490,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-server-pt"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baae86d1caa75ed966f3b26bc0aa75cd9b57ade89deb87e9f506d7982f6c36f5"
+checksum = "534f7e1ee24b227b7f2e35296c124cef9ae4000e042fc6b1e6fbfe957ecc23b7"
 dependencies = [
  "bytes",
  "core_affinity",
@@ -1510,9 +1510,9 @@ dependencies = [
 
 [[package]]
 name = "tako-rs-streams"
-version = "2.8.0"
+version = "2.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8207cb2e28b619286a01baf85094e82d1455cd940afe21632eb93eb71c2dcaf9"
+checksum = "01d11a7ac5f7f821b9d8af0d6b0b52fde59d8e75bce87f73cc824d60b2735f70"
 dependencies = [
  "anyhow",
  "bytes",
