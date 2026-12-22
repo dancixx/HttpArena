@@ -151,6 +151,14 @@ fn reorder(value: &mut serde_json::Value, k: u64) {
         serde_json::Value::Object(members) => {
             members.values_mut().for_each(|item| reorder(item, k))
         }
+        // serde_json reads the integer -0 as the double -0.0.
+        serde_json::Value::Number(number)
+            if number
+                .as_f64()
+                .is_some_and(|f| f == 0.0 && f.is_sign_negative()) =>
+        {
+            *number = 0.into()
+        }
         _ => {}
     }
 }
